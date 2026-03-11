@@ -27,3 +27,11 @@ class Config:
     # REINFORCE-specific
     reinforce_gamma: float = 0.99
     reinforce_lr: float = 1e-3
+
+    # PPO-specific
+    ppo_gamma: float = 0.99
+    ppo_lr: float = 3e-4
+    ppo_clip_eps: float = 0.2
+    ppo_epochs: int = 4
+    ppo_value_coef: float = 0.5
+    ppo_entropy_coef: float = 0.01

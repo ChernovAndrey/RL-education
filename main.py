@@ -1,4 +1,4 @@
-"""Entry point: uv run main.py dqn  OR  uv run main.py reinforce"""
+"""Entry point: uv run main.py <dqn|reinforce|ppo>"""
 
 import sys
 
@@ -10,8 +10,8 @@ from visualizer import plot_rewards
 
 
 def main() -> None:
-    if len(sys.argv) < 2 or sys.argv[1] not in ("dqn", "reinforce"):
-        print("Usage: uv run main.py <dqn|reinforce>")
+    if len(sys.argv) < 2 or sys.argv[1] not in ("dqn", "reinforce", "ppo"):
+        print("Usage: uv run main.py <dqn|reinforce|ppo>")
         sys.exit(1)
 
     algo = sys.argv[1]
@@ -24,10 +24,15 @@ def main() -> None:
         buffer = ReplayBuffer(config.buffer_capacity)
         agent = DQNAgent(env.obs_dim, env.action_dim, config, buffer)
         trainer = Trainer(agent, env, config, replay_buffer=buffer)
-    else:
+    elif algo == "reinforce":
         from agents import REINFORCEAgent
 
         agent = REINFORCEAgent(env.obs_dim, env.action_dim, config)
+        trainer = Trainer(agent, env, config)
+    else:
+        from agents import PPOAgent
+
+        agent = PPOAgent(env.obs_dim, env.action_dim, config)
         trainer = Trainer(agent, env, config)
 
     print(f"Training {algo.upper()} on {config.env_name} for {config.num_episodes} episodes...")
